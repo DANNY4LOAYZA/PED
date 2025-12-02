@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Iniciar sesión — Plataforma Estudiantes</title>
+<style>
+  :root{
+    --accent:#2b7cff;
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  /* contenedor */
+  .wrap{
+    width:100%;
+    max-width:980px;
+    background:var(--card);
+    border-radius:14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    overflow:hidden;
+  }
+
+  /* lado izquierdo: info/imagen */
+  .hero{
+    padding:36px;
+    background: linear-gradient(135deg, rgba(43,124,255,0.08), rgba(75,0,130,0.03));
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    align-items:flex-start;
+    justify-content:center;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand img{ width:56px; height:56px; border-radius:8px; object-fit:cover; box-shadow:0 6px 18px rgba(43,124,255,0.12);}
+  h1{ margin:0; font-size:20px; color:#0f172a; }
+  p.lead{ margin:0; color:var(--muted); font-size:15px; max-width:360px; }
+
+  .features{
+    margin-top:8px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .feat{ display:flex; gap:10px; align-items:center; }
+  .dot{ width:10px; height:10px; background:var(--accent); border-radius:50%; box-shadow:0 2px 6px rgba(43,124,255,0.18); }
+
+  /* lado derecho: formulario */
+  .panel{
+    padding:32px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    align-items:stretch;
+  }
+
+  .panel h2{ margin:0; color:#0b1220; }
+  .muted{ color:var(--muted); font-size:13px; margin-top:-6px; }
+
+  label{ font-size:13px; color:#0b1220; margin-top:8px; display:block; }
+  input[type="text"], input[type="password"], input[type="email"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e6eef9;
+    background:#fbfdff;
+    outline:none;
+    font-size:15px;
+    margin-top:6px;
+  }
+  input:focus{ box-shadow: 0 6px 20px rgba(43,124,255,0.08); border-color:var(--accent); }
+
+  .row{ display:flex; gap:12px; align-items:center; justify-content:space-between; margin-top:8px; }
+  .btn{
+    display:inline-block;
+    padding:12px 18px;
+    background:var(--accent);
+    color:white;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    text-decoration:none;
+    text-align:center;
+    box-shadow: 0 8px 24px rgba(43,124,255,0.12);
+  }
+  .btn.ghost{ background:transparent; color:var(--accent); border:1px solid rgba(43,124,255,0.14); box-shadow:none; }
+
+  .links{ font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; margin-top:6px; }
+  a.small{ color:var(--accent); text-decoration:none; font-weight:600; }
+
+  .footer-small{ font-size:13px; color:var(--muted); text-align:center; margin-top:10px; }
+
+  /* responsive */
+  @media(max-width:880px){
+    .wrap{ grid-template-columns: 1fr; }
+    .hero{ display:none; } /* ocultamos imagen lateral en movil */
+    .panel{ padding:22px; }
+  }
+
+  /* mensaje de error */
+  .error{ color:#b00020; font-size:13px; display:none; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- LADO IZQUIERDO INFORMATIVO -->
+  <div class="hero" aria-hidden="true">
+    <div class="brand">
+      <img src="logo.jpg" alt="Logo">
+      <div>
+        <h1>Plataforma Estudiantil</h1>
+        <div class="muted">Aprende, organiza y entrega tus tareas desde un solo lugar.</div>
+      </div>
+    </div>
+
+    <p class="lead">Accede a tus materias, tareas, horario y calificaciones. Si no tienes cuenta, crea una en segundos.</p>
+
+    <div class="features">
+      <div class="feat"><span class="dot"></span> Horario y recordatorios</div>
+      <div class="feat"><span class="dot"></span> Entrega de tareas en línea</div>
+      <div class="feat"><span class="dot"></span> Notas y observaciones</div>
+      <div class="feat"><span class="dot"></span> Mensajes de profesores</div>
+    </div>
+  </div>
+
+  <!-- PANEL DERECHA: LOGIN -->
+  <div class="panel" role="main">
+    <h2>Iniciar sesión</h2>
+    <div class="muted">Ingresa con tu correo o usuario</div>
+
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <label for="user">Usuario o correo</label>
+      <input id="user" name="user" type="text" placeholder=" " autocomplete="username">
+
+      <label for="pass">Contraseña</label>
+      <input id="pass" name="pass" type="password" placeholder=" " autocomplete="current-password">
+
+      <div class="row">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="remember" type="checkbox" style="width:16px;height:16px;">
+          <label for="remember" style="margin:0;font-size:13px;color:var(--muted)">Recordarme</label>
+        </div>
+
+        <a class="small" href="olvidar.html">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <div id="err" class="error">Rellena usuario y contraseña</div>
+<div style="margin-top:14px; display:flex; gap:12px;">
+    <a class="btn" href="dashboard.html">Ingresar</a>
+    <a class="btn ghost" href="registro.html">Crear cuenta</a>
+</div>
+    
+    </form>
+
+    <div class="footer-small">¿No eres estudiante? <a class="small" href="info.html">Más información</a></div>
+  </div>
+</div>
+
+<script>
+  
+  function handleLogin(e){
+    e.preventDefault();
+    const user = document.getElementById('user').value.trim();
+    const pass = document.getElementById('pass').value.trim();
+    const err = document.getElementById('err');
+
+    if(!user || !pass){
+      err.style.display = 'block';
+      return false;
+    }
+    err.style.display = 'none';
+
+    
+    sessionStorage.setItem('estudiante_user', user);
+    
+    location.href = 'dashboard.html';
+    return true;
+  }
